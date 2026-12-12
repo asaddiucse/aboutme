@@ -1,354 +1,560 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="MD Asaduzzaman — Technical Operations Manager & Web/Page-Builder Developer">
-<title>MD Asaduzzaman — Portfolio</title>
+<meta name="description" content="MD Asaduzzaman — Technical Operations Manager at Go Plane (IATA-accredited) and WordPress / Elementor / Wix / Webflow developer, Dhaka.">
+<meta name="theme-color" content="#0A0E0C">
+<title>MD Asaduzzaman — Technical Operations Manager &amp; Web Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-  :root{
-    --paper:#FAFAF6;
-    --paper-2:#F1F0E9;
-    --ink:#15160F;
-    --ink-soft:#5B5C50;
-    --line:rgba(21,22,15,0.13);
-    --accent:#1B7A4B;
-    --accent-soft:rgba(27,122,75,0.09);
-    --warn:#B4472B;
+  :root{--ease:cubic-bezier(.2,.7,.2,1);}
+  [data-theme="dark"]{
+    --bg:#0A0E0C; --bg2:#0F1512; --card:rgba(255,255,255,.035); --card-h:rgba(255,255,255,.07);
+    --ink:#EEF3EC; --soft:#9FA89E; --line:rgba(238,243,236,.11);
+    --accent:#3DDC97; --accent-ink:#06130C; --accent2:#F5B94A; --glow:rgba(61,220,151,.16);
+    --navbg:rgba(10,14,12,.78); --shadow:0 30px 80px -30px rgba(0,0,0,.7);
+  }
+  [data-theme="light"]{
+    --bg:#FAFAF6; --bg2:#F1F0E9; --card:rgba(255,255,255,.65); --card-h:#fff;
+    --ink:#15160F; --soft:#5B5C50; --line:rgba(21,22,15,.13);
+    --accent:#14764A; --accent-ink:#fff; --accent2:#B86F00; --glow:rgba(20,118,74,.13);
+    --navbg:rgba(250,250,246,.85); --shadow:0 30px 70px -35px rgba(21,22,15,.35);
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
-  body{background:var(--paper); color:var(--ink); font-family:'Inter',sans-serif; line-height:1.6;}
+  body{background:var(--bg); color:var(--ink); font-family:'Inter',sans-serif; line-height:1.65; transition:background .4s, color .4s; overflow-x:hidden;}
   .serif{font-family:'Fraunces',serif;}
   .mono{font-family:'IBM Plex Mono',monospace;}
   a{color:inherit; text-decoration:none;}
-  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
-  ::selection{background:var(--accent); color:var(--paper);}
-  @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important;} }
+  button{font:inherit; color:inherit;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px; position:relative; z-index:1;}
+  ::selection{background:var(--accent); color:var(--accent-ink);}
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  section{padding:120px 0; position:relative; scroll-margin-top:60px;}
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important; scroll-behavior:auto !important;} }
 
-  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);}
-  .reveal.in{opacity:1; transform:translateY(0);}
-  .reveal-stagger > *{opacity:0; transform:translateY(16px); transition:opacity .55s ease, transform .55s ease;}
-  .reveal-stagger.in > *{opacity:1; transform:translateY(0);}
-  .reveal-stagger.in > *:nth-child(n){transition-delay:calc(.05s * var(--i,0));}
+  /* ---------- ambient background ---------- */
+  .bg-fx{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;}
+  .blob{position:absolute; border-radius:50%; filter:blur(100px); opacity:.5;}
+  .b1{width:520px; height:520px; background:var(--accent); top:-160px; right:-120px; opacity:.16; animation:float1 18s ease-in-out infinite;}
+  .b2{width:460px; height:460px; background:var(--accent2); bottom:-140px; left:-140px; opacity:.1; animation:float2 22s ease-in-out infinite;}
+  .grid-bg{position:absolute; inset:0; background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px); background-size:64px 64px; -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%); mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%); opacity:.55;}
+  @keyframes float1{50%{transform:translate(-60px,70px) scale(1.12);}}
+  @keyframes float2{50%{transform:translate(70px,-50px) scale(1.1);}}
+  .spot{position:fixed; inset:0; z-index:0; pointer-events:none; background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%), var(--glow), transparent 62%);}
+  @media (pointer:coarse){ .spot{display:none;} }
+  .progress{position:fixed; top:0; left:0; height:3px; width:0; background:linear-gradient(90deg,var(--accent),var(--accent2)); z-index:300;}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .75s var(--ease), transform .75s var(--ease);}
+  .reveal.in{opacity:1; transform:none;}
+  .reveal-stagger > *{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal-stagger.in > *{opacity:1; transform:none; transition-delay:calc(.07s * var(--i,0));}
 
   /* ---------- NAV ---------- */
-  nav{position:fixed; top:0; left:0; right:0; z-index:100; padding:22px 0; transition:background .3s, border-color .3s, padding .3s;}
-  nav.scrolled{background:rgba(250,250,246,0.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:14px 0;}
-  nav .wrap{display:flex; align-items:center; justify-content:space-between;}
-  .brand{font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:0.85rem; letter-spacing:0.02em;}
-  .navlinks{display:flex; gap:30px; font-family:'IBM Plex Mono',monospace; font-size:0.78rem; letter-spacing:0.03em;}
-  .navlinks a{position:relative; color:var(--ink-soft); padding-bottom:3px;}
+  nav{position:fixed; top:0; left:0; right:0; z-index:200; padding:20px 0; transition:background .3s, border-color .3s, padding .3s; border-bottom:1px solid transparent;}
+  nav.scrolled{background:var(--navbg); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom-color:var(--line); padding:12px 0;}
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; gap:20px;}
+  .brand{display:flex; align-items:center; gap:11px; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:.82rem; letter-spacing:.03em;}
+  .logo{width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:var(--accent-ink); display:grid; place-items:center; font-family:'Fraunces',serif; font-weight:700; font-size:.95rem; letter-spacing:-.02em;}
+  .navlinks{display:flex; gap:26px; font-family:'IBM Plex Mono',monospace; font-size:.76rem; letter-spacing:.03em;}
+  .navlinks a{position:relative; color:var(--soft); padding:4px 0; transition:color .2s;}
   .navlinks a::after{content:''; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--accent); transition:width .25s;}
-  .navlinks a:hover{color:var(--ink);}
-  .navlinks a:hover::after{width:100%;}
-  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
-  @media (max-width:760px){ .navlinks{display:none;} }
+  .navlinks a:hover, .navlinks a.active{color:var(--ink);}
+  .navlinks a:hover::after, .navlinks a.active::after{width:100%;}
+  .nav-actions{display:flex; align-items:center; gap:10px;}
+  .icon-btn{width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--card); cursor:pointer; display:grid; place-items:center; transition:all .2s;}
+  .icon-btn:hover{border-color:var(--accent); transform:rotate(18deg);}
+  .icon-btn svg{width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
+  [data-theme="dark"] .i-moon{display:none;} [data-theme="light"] .i-sun{display:none;}
+  .burger{display:none;}
+  .btn{font-family:'IBM Plex Mono',monospace; font-size:.8rem; padding:12px 22px; border-radius:999px; border:1px solid var(--line); transition:all .25s var(--ease); display:inline-flex; align-items:center; gap:9px; cursor:pointer; background:transparent; color:var(--ink);}
+  .btn.primary{background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:600;}
+  .btn.primary:hover{transform:translateY(-2px); box-shadow:0 12px 30px -10px var(--accent);}
+  .btn.ghost:hover{border-color:var(--accent); color:var(--accent); transform:translateY(-2px);}
+  .btn.sm{padding:9px 16px; font-size:.74rem;}
+  @media (max-width:900px){
+    .burger{display:grid;}
+    .navlinks{position:fixed; top:64px; left:16px; right:16px; flex-direction:column; gap:0; background:var(--bg2); border:1px solid var(--line); border-radius:16px; padding:10px; opacity:0; pointer-events:none; transform:translateY(-10px); transition:all .25s var(--ease); font-size:.85rem;}
+    .navlinks a{padding:13px 14px;}
+    nav.open .navlinks{opacity:1; pointer-events:auto; transform:none;}
+    .cv-btn-nav{display:none;}
+  }
 
   /* ---------- HERO ---------- */
-  header.hero{padding:170px 0 60px;}
-  .eyebrow{font-family:'IBM Plex Mono',monospace; font-size:0.76rem; color:var(--accent); letter-spacing:0.13em; text-transform:uppercase; margin-bottom:22px; display:flex; align-items:center; gap:9px;}
-  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--accent);}
-  h1.name{font-size:clamp(3rem,8vw,6.4rem); font-weight:600; line-height:0.98; letter-spacing:-0.01em;}
-  h1.name em{font-style:italic; color:var(--accent);}
-  .hero-sub{max-width:600px; margin-top:26px; font-size:1.12rem; color:var(--ink-soft);}
-  .hero-actions{display:flex; gap:16px; margin-top:36px; flex-wrap:wrap;}
-  .btn{font-family:'IBM Plex Mono',monospace; font-size:0.82rem; padding:14px 24px; border-radius:2px; border:1px solid var(--ink); transition:all .2s; display:inline-block;}
-  .btn.primary{background:var(--ink); color:var(--paper);}
-  .btn.primary:hover{background:var(--accent); border-color:var(--accent);}
-  .btn.ghost{color:var(--ink); border-color:var(--line);}
-  .btn.ghost:hover{border-color:var(--ink);}
+  header.hero{padding:150px 0 40px; position:relative;}
+  .hero-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:56px; align-items:center;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace; font-size:.74rem; color:var(--accent); letter-spacing:.12em; text-transform:uppercase; margin-bottom:22px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .pulse{width:8px; height:8px; border-radius:50%; background:var(--accent); position:relative; flex:none;}
+  .pulse::after{content:''; position:absolute; inset:0; border-radius:50%; background:var(--accent); animation:ping 2s ease-out infinite;}
+  @keyframes ping{from{transform:scale(1); opacity:.7;} to{transform:scale(3.2); opacity:0;}}
+  h1.name{font-size:clamp(2.9rem,7vw,5.9rem); font-weight:600; line-height:1; letter-spacing:-.02em;}
+  h1.name em{font-style:italic; background:linear-gradient(100deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; padding-right:.06em;}
+  .typed-line{margin-top:26px; font-family:'IBM Plex Mono',monospace; font-size:clamp(.88rem,1.6vw,1.05rem); color:var(--ink); min-height:1.7em; display:flex; align-items:center; gap:10px;}
+  .typed-line .chev{color:var(--accent);}
+  .caret{width:2px; height:1.15em; background:var(--accent); animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .hero-sub{max-width:620px; margin-top:18px; font-size:1.08rem; color:var(--soft);}
+  .hero-sub strong{color:var(--ink); font-weight:600;}
+  .hero-actions{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+
+  /* boarding pass */
+  .pass-wrap{perspective:1000px;}
+  .pass{background:linear-gradient(160deg,var(--card-h),var(--card)); border:1px solid var(--line); border-radius:22px; overflow:hidden; box-shadow:var(--shadow); transition:transform .18s ease-out; transform-style:preserve-3d; position:relative;}
+  .pass::before{content:''; position:absolute; inset:0; background:linear-gradient(115deg,transparent 40%,var(--glow) 50%,transparent 60%); transform:translateX(-100%); animation:sheen 6s ease-in-out infinite; pointer-events:none;}
+  @keyframes sheen{0%,60%{transform:translateX(-100%);} 100%{transform:translateX(100%);}}
+  .pass-top{display:flex; justify-content:space-between; align-items:center; padding:16px 24px; border-bottom:1px dashed var(--line); font-family:'IBM Plex Mono',monospace; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--soft);}
+  .pass-top b{color:var(--accent); font-weight:500;}
+  .route{display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:14px; padding:26px 24px 12px;}
+  .route b{font-family:'Fraunces',serif; font-size:1.7rem; font-weight:600; line-height:1; display:block;}
+  .route small{font-family:'IBM Plex Mono',monospace; font-size:.64rem; color:var(--soft); text-transform:uppercase; letter-spacing:.1em; display:block; margin-top:6px;}
+  .route .r{text-align:right;}
+  .flight{position:relative; height:24px; border-bottom:0;}
+  .flight::before{content:''; position:absolute; left:0; right:0; top:50%; border-top:2px dotted var(--line);}
+  .flight svg{position:absolute; top:1px; width:22px; height:22px; color:var(--accent); transform:rotate(90deg); animation:fly 4.2s var(--ease) infinite;}
+  @keyframes fly{0%{left:0; opacity:0;} 12%{opacity:1;} 88%{opacity:1;} 100%{left:calc(100% - 22px); opacity:0;}}
+  .pass-fields{display:grid; grid-template-columns:1fr 1fr; gap:18px 20px; padding:18px 24px 22px;}
+  .pass-fields .k{font-family:'IBM Plex Mono',monospace; font-size:.62rem; color:var(--soft); text-transform:uppercase; letter-spacing:.1em;}
+  .pass-fields .v{font-weight:500; font-size:.95rem; line-height:1.35; margin-top:3px;}
+  .pass-fields .v.mono{font-size:.92rem;}
+  .status{display:inline-flex; align-items:center; gap:8px;}
+  .pass-bar{height:46px; margin:0 24px 22px; border-radius:4px; background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px,var(--ink) 10px 13px,transparent 13px 15px); opacity:.55;}
+
+  /* stats */
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:70px; border:1px solid var(--line); border-radius:18px; background:var(--card); overflow:hidden;}
+  .stat{padding:26px 26px; border-right:1px solid var(--line);}
+  .stat:last-child{border-right:0;}
+  .stat .n{font-family:'Fraunces',serif; font-weight:600; font-size:clamp(2rem,4vw,2.9rem); line-height:1; letter-spacing:-.02em;}
+  .stat .n i{font-style:normal; color:var(--accent);}
+  .stat .l{font-size:.84rem; color:var(--soft); margin-top:8px;}
+  @media (max-width:960px){ .hero-grid{grid-template-columns:1fr;} .pass-wrap{max-width:460px;} .stats{grid-template-columns:repeat(2,1fr);} .stat:nth-child(2){border-right:0;} .stat:nth-child(-n+2){border-bottom:1px solid var(--line);} }
 
   /* ---------- MARQUEE ---------- */
-  .marquee-wrap{border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden; padding:20px 0; margin-top:60px; background:var(--paper-2);}
-  .marquee{display:flex; width:max-content; animation:scroll 32s linear infinite;}
-  .marquee span{font-family:'IBM Plex Mono',monospace; font-size:0.95rem; color:var(--ink-soft); white-space:nowrap; padding:0 22px;}
+  .marquee-wrap{border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden; padding:18px 0; margin-top:70px; background:var(--card); position:relative; z-index:1;}
+  .marquee{display:flex; width:max-content; animation:scroll 40s linear infinite;}
+  .marquee-wrap:hover .marquee{animation-play-state:paused;}
+  .marquee span{font-family:'IBM Plex Mono',monospace; font-size:.9rem; color:var(--soft); white-space:nowrap; padding:0 22px;}
   .marquee span.acc{color:var(--accent);}
-  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  @keyframes scroll{from{transform:translateX(0);} to{transform:translateX(-50%);}}
 
-  /* ---------- SECTION shared ---------- */
-  section{padding:120px 0;}
-  .sec-head{display:flex; align-items:baseline; gap:18px; margin-bottom:56px;}
-  .sec-head .idx{font-family:'IBM Plex Mono',monospace; color:var(--accent); font-size:0.85rem;}
-  .sec-head h2{font-family:'Fraunces',serif; font-weight:600; font-size:clamp(1.8rem,3.6vw,2.6rem);}
-  .sec-lede{color:var(--ink-soft); max-width:600px; margin-top:-36px; margin-bottom:48px; font-size:1rem;}
+  /* ---------- section heads ---------- */
+  .sec-head{display:flex; align-items:center; gap:18px; margin-bottom:52px;}
+  .sec-head .idx{font-family:'IBM Plex Mono',monospace; color:var(--accent); font-size:.82rem; border:1px solid var(--line); border-radius:999px; padding:4px 12px; background:var(--card);}
+  .sec-head h2{font-family:'Fraunces',serif; font-weight:600; font-size:clamp(1.9rem,3.8vw,2.8rem); letter-spacing:-.01em; line-height:1.1;}
+  .sec-head::after{content:''; flex:1; height:1px; background:var(--line); min-width:30px;}
+  .sec-lede{color:var(--soft); max-width:640px; margin-top:-30px; margin-bottom:44px; font-size:1.02rem;}
+
+  /* ---------- cards ---------- */
+  .card{position:relative; border:1px solid var(--line); background:var(--card); border-radius:18px; padding:28px; overflow:hidden; transition:border-color .25s, transform .3s var(--ease), background .25s;}
+  .card::before{content:''; position:absolute; inset:0; background:radial-gradient(320px circle at var(--px,50%) var(--py,50%), var(--glow), transparent 60%); opacity:0; transition:opacity .3s; pointer-events:none;}
+  .card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line)); background:var(--card-h);}
+  .card:hover::before{opacity:1;}
+  .ico{width:46px; height:46px; border-radius:13px; display:grid; place-items:center; background:var(--glow); color:var(--accent); margin-bottom:18px;}
+  .ico svg{width:23px; height:23px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
+  .card h3, .card h4{font-family:'Fraunces',serif; font-weight:600; font-size:1.22rem; line-height:1.25;}
+  .card p{color:var(--soft); font-size:.94rem; margin-top:9px;}
+  .card .tag{font-family:'IBM Plex Mono',monospace; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; display:block;}
 
   /* ---------- ABOUT ---------- */
-  .about-grid{display:grid; grid-template-columns:1.15fr 0.85fr; gap:64px;}
-  .about-grid p{color:var(--ink-soft); margin-bottom:17px; font-size:1.04rem;}
-  .about-grid strong{color:var(--ink); font-weight:600;}
-  .track-card{border-top:2px solid var(--ink); padding:20px 0; margin-bottom:0;}
-  .track-card + .track-card{border-top:1px solid var(--line);}
-  .track-card .tag{font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:var(--accent); text-transform:uppercase; letter-spacing:0.1em;}
-  .track-card h4{font-family:'Fraunces',serif; font-weight:600; margin-top:8px; font-size:1.2rem;}
-  .track-card p{color:var(--ink-soft); font-size:0.94rem; margin-top:8px;}
-  @media (max-width:860px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start;}
+  .about-copy p{color:var(--soft); margin-bottom:18px; font-size:1.04rem;}
+  .about-copy p.lead{font-family:'Fraunces',serif; color:var(--ink); font-size:1.5rem; line-height:1.4; font-weight:500;}
+  .about-copy strong{color:var(--ink); font-weight:600;}
+  .pillars{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media (max-width:900px){ .about-grid{grid-template-columns:1fr; gap:40px;} }
+  @media (max-width:520px){ .pillars{grid-template-columns:1fr;} }
 
-  /* ---------- EXPERIENCE (editorial timeline) ---------- */
-  .tl-item{display:grid; grid-template-columns:120px 1fr; gap:34px; padding:38px 0; border-top:1px solid var(--line);}
-  .tl-item:last-child{border-bottom:1px solid var(--line);}
-  .tl-status{font-family:'IBM Plex Mono',monospace; font-size:0.75rem; color:var(--accent); display:flex; align-items:flex-start; gap:6px; padding-top:6px;}
-  .tl-status .dot{width:5px; height:5px; border-radius:50%; background:var(--accent); margin-top:6px; flex:none;}
-  .tl-item h3{font-family:'Fraunces',serif; font-size:1.5rem; font-weight:600;}
-  .tl-item .role-co{font-family:'IBM Plex Mono',monospace; font-size:0.85rem; color:var(--ink-soft); margin:6px 0 18px;}
+  /* ---------- GOVERNANCE FLOW ---------- */
+  .flow{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; position:relative;}
+  .flow::before{content:''; position:absolute; top:34px; left:6%; right:6%; height:2px; background:linear-gradient(90deg,var(--accent),var(--accent2)); transform-origin:left; transform:scaleX(0); transition:transform 1.4s var(--ease) .2s; opacity:.55;}
+  .flow.in::before{transform:scaleX(1);}
+  .step{position:relative; z-index:1;}
+  .step .num{width:44px; height:44px; border-radius:50%; background:var(--bg); border:2px solid var(--accent); color:var(--accent); display:grid; place-items:center; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:.85rem; margin-bottom:16px; box-shadow:0 0 0 6px var(--bg);}
+  .step.card{padding:56px 24px 26px; margin-top:-34px;}
+  .step.card .num{position:absolute; top:12px; left:20px; margin:0;}
+  .callout{margin-top:40px; border-left:3px solid var(--accent); padding:6px 0 6px 22px; max-width:780px; font-family:'Fraunces',serif; font-size:1.35rem; line-height:1.45; font-weight:500;}
+  .callout span{color:var(--accent);}
+  @media (max-width:960px){ .flow{grid-template-columns:1fr 1fr; gap:34px 18px;} .flow::before{display:none;} }
+  @media (max-width:560px){ .flow{grid-template-columns:1fr;} }
+
+  /* ---------- EXPERIENCE ---------- */
+  .tl{position:relative; padding-left:34px;}
+  .tl::before{content:''; position:absolute; left:6px; top:8px; bottom:8px; width:2px; background:linear-gradient(var(--accent),var(--line) 70%);}
+  .tl-item{position:relative; margin-bottom:34px;}
+  .tl-item:last-child{margin-bottom:0;}
+  .tl-item::before{content:''; position:absolute; left:-34px; top:30px; width:14px; height:14px; border-radius:50%; background:var(--bg); border:2px solid var(--accent); box-shadow:0 0 0 5px var(--glow);}
+  .tl-item .card{padding:32px;}
+  .tl-head{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:flex-start;}
+  .tl-item h3{font-size:1.6rem;}
+  .role-co{font-family:'IBM Plex Mono',monospace; font-size:.82rem; color:var(--soft); margin-top:6px;}
+  .badge{font-family:'IBM Plex Mono',monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); border:1px solid color-mix(in srgb,var(--accent) 40%,transparent); background:var(--glow); border-radius:999px; padding:5px 12px; display:inline-flex; align-items:center; gap:8px;}
+  .grp{margin-top:24px;}
+  .grp h5{font-family:'IBM Plex Mono',monospace; font-size:.7rem; color:var(--accent2); letter-spacing:.1em; text-transform:uppercase; font-weight:500; margin-bottom:12px;}
   .tl-item ul{list-style:none; display:grid; gap:10px;}
-  .tl-item li{position:relative; padding-left:18px; color:var(--ink-soft); font-size:0.96rem;}
-  .tl-item li::before{content:'—'; position:absolute; left:0; color:var(--accent);}
-  @media (max-width:640px){ .tl-item{grid-template-columns:1fr; gap:10px;} }
+  .tl-item li{position:relative; padding-left:22px; color:var(--soft); font-size:.95rem;}
+  .tl-item li strong{color:var(--ink); font-weight:600;}
+  .tl-item li::before{content:''; position:absolute; left:0; top:.62em; width:10px; height:2px; background:var(--accent);}
+  @media (max-width:560px){ .tl{padding-left:24px;} .tl-item::before{left:-24px;} .tl-item .card{padding:24px 20px;} }
 
-  /* ---------- SYSTEMS BUILT (filterable index) ---------- */
-  .filters{display:flex; gap:10px; margin-bottom:36px; flex-wrap:wrap;}
-  .filter-btn{
-    font-family:'IBM Plex Mono',monospace; font-size:0.78rem; padding:9px 16px; border:1px solid var(--line);
-    border-radius:20px; background:transparent; color:var(--ink-soft); cursor:pointer; transition:all .2s;
-  }
-  .filter-btn:hover{border-color:var(--ink);}
-  .filter-btn.active{background:var(--ink); color:var(--paper); border-color:var(--ink);}
-
-  .index-list{border-top:1px solid var(--ink);}
-  .m-row{
-    display:grid; grid-template-columns:56px 1.3fr 2fr 150px; gap:20px; align-items:center;
-    padding:22px 4px; border-bottom:1px solid var(--line); transition:opacity .3s, transform .3s, background .2s;
-  }
-  .m-row:hover{background:var(--accent-soft);}
-  .m-row.hidden{display:none;}
-  .m-code{font-family:'IBM Plex Mono',monospace; color:var(--ink-soft); font-size:0.82rem;}
-  .m-name{font-family:'Fraunces',serif; font-weight:600; font-size:1.12rem;}
-  .m-name a{border-bottom:1px solid transparent; transition:border-color .2s, color .2s;}
-  .m-name a:hover{color:var(--accent); border-color:var(--accent);}
-  .m-desc{color:var(--ink-soft); font-size:0.9rem;}
-  .m-tag{font-family:'IBM Plex Mono',monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.07em; padding:5px 10px; border-radius:20px; justify-self:start; border:1px solid var(--line); color:var(--ink-soft);}
-  .m-row[data-track="ops"] .m-tag{color:var(--warn); border-color:rgba(180,71,43,0.3);}
-  .m-row[data-track="web"] .m-tag{color:var(--accent); border-color:rgba(27,122,75,0.3);}
-  @media (max-width:760px){
-    .m-row{grid-template-columns:1fr; gap:6px; padding:20px 4px;}
-    .m-code{order:1;} .m-name{order:2;} .m-desc{order:3;} .m-tag{order:4;}
-  }
+  /* ---------- SYSTEMS ---------- */
+  .filters{display:flex; gap:10px; margin-bottom:32px; flex-wrap:wrap;}
+  .filter-btn{font-family:'IBM Plex Mono',monospace; font-size:.76rem; padding:9px 16px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--soft); cursor:pointer; transition:all .2s; display:inline-flex; gap:8px; align-items:center;}
+  .filter-btn:hover{border-color:var(--accent); color:var(--ink);}
+  .filter-btn.active{background:var(--accent); color:var(--accent-ink); border-color:var(--accent);}
+  .filter-btn .c{opacity:.65; font-size:.7rem;}
+  .p-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  .p-card{display:flex; flex-direction:column; min-height:210px; padding:24px; transition:border-color .25s, background .25s, transform .18s ease-out; transform-style:preserve-3d;}
+  .p-card.hide{display:none;}
+  .p-card.pop{animation:pop .5s var(--ease) both;}
+  @keyframes pop{from{opacity:0; transform:translateY(16px) scale(.97);} to{opacity:1; transform:none;}}
+  .p-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;}
+  .p-code{font-family:'IBM Plex Mono',monospace; font-size:.8rem; color:var(--soft);}
+  .p-tag{font-family:'IBM Plex Mono',monospace; font-size:.64rem; text-transform:uppercase; letter-spacing:.08em; padding:4px 10px; border-radius:999px; border:1px solid var(--line);}
+  .p-card[data-track="ops"] .p-tag{color:var(--accent2); border-color:color-mix(in srgb,var(--accent2) 40%,transparent);}
+  .p-card[data-track="web"] .p-tag{color:var(--accent); border-color:color-mix(in srgb,var(--accent) 40%,transparent);}
+  .p-card h3{font-size:1.2rem;}
+  .p-card p{flex:1;}
+  .p-link{margin-top:18px; font-family:'IBM Plex Mono',monospace; font-size:.76rem; color:var(--accent); display:inline-flex; gap:7px; align-items:center; width:fit-content; border-bottom:1px solid transparent; transition:border-color .2s, gap .2s;}
+  .p-link:hover{border-color:var(--accent); gap:11px;}
+  .p-note{margin-top:18px; font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:var(--soft);}
+  @media (max-width:980px){ .p-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:620px){ .p-grid{grid-template-columns:1fr;} }
 
   /* ---------- SKILLS ---------- */
-  .skill-groups{display:grid; grid-template-columns:repeat(2,1fr); gap:44px 60px;}
-  .skill-group h4{font-family:'IBM Plex Mono',monospace; font-size:0.75rem; color:var(--accent); text-transform:uppercase; letter-spacing:0.09em; margin-bottom:16px;}
+  .skill-groups{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  .skill-group h4{font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:var(--accent); text-transform:uppercase; letter-spacing:.09em; margin-bottom:16px; font-weight:500;}
   .chip-row{display:flex; flex-wrap:wrap; gap:9px;}
-  .chip{font-family:'IBM Plex Mono',monospace; font-size:0.8rem; color:var(--ink-soft); border:1px solid var(--line); border-radius:3px; padding:7px 12px; transition:all .2s;}
-  .chip:hover{border-color:var(--accent); color:var(--ink); background:var(--accent-soft);}
-  @media (max-width:700px){ .skill-groups{grid-template-columns:1fr;} }
+  .chip{font-family:'IBM Plex Mono',monospace; font-size:.78rem; color:var(--soft); border:1px solid var(--line); border-radius:999px; padding:7px 14px; transition:all .2s; background:var(--bg);}
+  .chip:hover{border-color:var(--accent); color:var(--ink); background:var(--glow); transform:translateY(-2px);}
+  .skill-group.card{padding:26px;}
+  .skill-group.wide{grid-column:1 / -1;}
+  @media (max-width:760px){ .skill-groups{grid-template-columns:1fr;} }
 
   /* ---------- CONTACT ---------- */
-  footer{background:var(--ink); color:var(--paper); padding:110px 0 40px;}
-  footer .sec-head .idx{color:#8FBFA4;}
-  footer h2.serif{font-size:clamp(2rem,4.4vw,3rem); max-width:680px;}
-  .contact-cols{display:grid; grid-template-columns:0.85fr 1.15fr; gap:60px; margin-top:56px; align-items:start;}
-  .contact-item{border-top:1px solid rgba(250,250,246,0.18); padding-top:16px; margin-bottom:26px;}
-  .contact-item .k{font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:#9C9D8F; text-transform:uppercase; letter-spacing:0.08em;}
-  .contact-item .v{margin-top:8px; font-size:1.08rem;}
-  .contact-item a.v:hover{color:#8FBFA4;}
-
-  .lead-form{border:1px solid rgba(250,250,246,0.18); border-radius:8px; padding:32px;}
+  footer{background:var(--bg2); border-top:1px solid var(--line); padding:110px 0 36px; position:relative; z-index:1;}
+  footer h2.serif{font-size:clamp(2rem,4.4vw,3.1rem); max-width:700px; line-height:1.12; font-weight:600;}
+  footer h2 em{font-style:italic; color:var(--accent);}
+  .contact-cols{display:grid; grid-template-columns:.85fr 1.15fr; gap:60px; margin-top:52px; align-items:start;}
+  .contact-item{border-top:1px solid var(--line); padding-top:16px; margin-bottom:26px;}
+  .contact-item .k{font-family:'IBM Plex Mono',monospace; font-size:.68rem; color:var(--soft); text-transform:uppercase; letter-spacing:.08em;}
+  .contact-item .v{margin-top:8px; font-size:1.1rem; display:inline-block; transition:color .2s;}
+  .contact-item a.v:hover{color:var(--accent);}
+  .contact-cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;}
+  .lead-form{border:1px solid var(--line); border-radius:20px; padding:32px; background:var(--card);}
   .field{margin-bottom:18px;}
   .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
-  .field label{display:block; font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:#9C9D8F; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;}
-  .field input, .field select, .field textarea{
-    width:100%; background:rgba(250,250,246,0.05); border:1px solid rgba(250,250,246,0.2); border-radius:4px;
-    padding:11px 13px; color:var(--paper); font-family:'Inter',sans-serif; font-size:0.92rem; transition:border-color .2s, box-shadow .2s;
-  }
-  .field textarea{resize:vertical; min-height:110px;}
-  .field input:focus, .field select:focus, .field textarea:focus{outline:none; border-color:#8FBFA4; box-shadow:0 0 0 3px rgba(143,191,164,0.18);}
-  .field select option{color:#111;}
-  .lead-form .btn{width:100%; text-align:center; cursor:pointer; background:#8FBFA4; color:var(--ink); border:1px solid #8FBFA4; font-weight:600;}
-  .lead-form .btn:hover{background:var(--paper);}
-  .lead-form .btn:disabled{opacity:0.6; cursor:progress;}
-  .lead-status{margin-top:14px; font-family:'IBM Plex Mono',monospace; font-size:0.82rem; min-height:1.2em;}
+  .field label{display:block; font-family:'IBM Plex Mono',monospace; font-size:.68rem; color:var(--soft); text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;}
+  .field input, .field select, .field textarea{width:100%; background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:12px 14px; color:var(--ink); font-family:'Inter',sans-serif; font-size:.94rem; transition:border-color .2s, box-shadow .2s;}
+  .field textarea{resize:vertical; min-height:120px;}
+  .field input:focus, .field select:focus, .field textarea:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--glow);}
+  .lead-form .btn{width:100%; justify-content:center;}
+  .lead-form .btn:disabled{opacity:.6; cursor:progress;}
+  .lead-status{margin-top:14px; font-family:'IBM Plex Mono',monospace; font-size:.8rem; min-height:1.2em;}
+  .lead-status.ok{color:var(--accent);} .lead-status.err{color:#E0897A;}
+  .fine{margin-top:80px; padding-top:24px; border-top:1px solid var(--line); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:var(--soft);}
   @media (max-width:860px){ .contact-cols{grid-template-columns:1fr;} }
   @media (max-width:520px){ .form-row{grid-template-columns:1fr;} }
 
-  .fine{margin-top:80px; padding-top:24px; border-top:1px solid rgba(250,250,246,0.18); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-family:'IBM Plex Mono',monospace; font-size:0.75rem; color:#9C9D8F;}
+  /* ---------- CV MODAL ---------- */
+  .cv-modal{position:fixed; inset:0; z-index:500; background:rgba(5,8,6,.82); backdrop-filter:blur(8px); display:none; flex-direction:column;}
+  .cv-modal.open{display:flex; animation:fade .3s ease;}
+  @keyframes fade{from{opacity:0;}}
+  .cv-bar{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 24px; background:var(--bg2); border-bottom:1px solid var(--line); flex-wrap:wrap;}
+  .cv-bar .mono{font-size:.78rem; color:var(--soft);}
+  .cv-bar div{display:flex; gap:10px;}
+  .cv-scroll{flex:1; overflow:auto; padding:32px 16px 60px;}
+  .cv-sheet{width:210mm; min-height:297mm; margin:0 auto; background:#fff; color:#171A12; display:grid; grid-template-columns:64mm 1fr; font-family:'Inter',sans-serif; font-size:9pt; line-height:1.45; box-shadow:0 30px 90px rgba(0,0,0,.5);}
+  .cv-side{background:#0E2A1F; color:#DCEBE2; padding:14mm 7mm 10mm;}
+  .cv-main{padding:14mm 10mm 10mm 10mm;}
+  .cv-mono{font-family:'IBM Plex Mono',monospace;}
+  .cv-logo{width:15mm; height:15mm; border-radius:3.5mm; background:linear-gradient(135deg,#3DDC97,#F5B94A); color:#06130C; display:grid; place-items:center; font-family:'Fraunces',serif; font-weight:700; font-size:15pt; margin-bottom:9mm;}
+  .cv-side h6{font-family:'IBM Plex Mono',monospace; font-size:7pt; letter-spacing:.14em; text-transform:uppercase; color:#3DDC97; font-weight:500; margin:7mm 0 2.5mm; padding-bottom:1.5mm; border-bottom:.2mm solid rgba(220,235,226,.25);}
+  .cv-side h6:first-of-type{margin-top:0;}
+  .cv-side p, .cv-side li{font-size:8.4pt; line-height:1.5; color:#DCEBE2;}
+  .cv-side ul{list-style:none;}
+  .cv-side li{margin-bottom:1.2mm;}
+  .cv-side .sub{color:#9DB9A9; font-size:7.6pt; display:block;}
+  .cv-name{font-family:'Fraunces',serif; font-size:25pt; font-weight:700; line-height:1.02; letter-spacing:-.01em; color:#0E2A1F;}
+  .cv-title{font-family:'IBM Plex Mono',monospace; font-size:8.6pt; color:#14764A; margin-top:2.5mm; letter-spacing:.02em;}
+  .cv-main h3{font-family:'IBM Plex Mono',monospace; font-size:7.6pt; letter-spacing:.14em; text-transform:uppercase; color:#14764A; font-weight:600; margin:6.5mm 0 2.5mm; display:flex; align-items:center; gap:2.5mm;}
+  .cv-main h3::after{content:''; flex:1; height:.25mm; background:#D9DED4;}
+  .cv-main p{color:#3A3F32;}
+  .cv-job{margin-bottom:4mm;}
+  .cv-job-h{display:flex; justify-content:space-between; gap:4mm; align-items:baseline;}
+  .cv-job-h b{font-family:'Fraunces',serif; font-size:11pt; font-weight:600; color:#0E2A1F;}
+  .cv-job-h span{font-family:'IBM Plex Mono',monospace; font-size:7.4pt; color:#14764A; white-space:nowrap;}
+  .cv-co{font-family:'IBM Plex Mono',monospace; font-size:7.8pt; color:#6B7064; margin:.5mm 0 1.8mm;}
+  .cv-main ul{list-style:none;}
+  .cv-main li{position:relative; padding-left:3.6mm; margin-bottom:1.1mm; color:#3A3F32;}
+  .cv-main li::before{content:''; position:absolute; left:0; top:.55em; width:1.8mm; height:.35mm; background:#14764A;}
+  .cv-proj{display:grid; grid-template-columns:1fr 1fr; gap:1.6mm 6mm;}
+  .cv-proj div{color:#3A3F32;}
+  .cv-proj b{color:#0E2A1F; font-weight:600;}
+  @media (max-width:860px){ .cv-bar .mono{display:none;} }
+
+  /* ---------- PRINT: only the CV ---------- */
+  @media print{
+    @page{size:A4; margin:0;}
+    html,body{background:#fff !important;}
+    body > *:not(#cvModal){display:none !important;}
+    #cvModal{display:block !important; position:static !important; background:none !important; backdrop-filter:none !important; animation:none !important;}
+    .cv-bar{display:none !important;}
+    .cv-scroll{padding:0 !important; overflow:visible !important;}
+    .cv-sheet{box-shadow:none !important; margin:0 !important; width:210mm !important; height:297mm; min-height:0; break-inside:avoid; overflow:hidden;}
+    *{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  }
 </style>
 </head>
 <body>
 
+<div class="progress" id="progress"></div>
+<div class="bg-fx" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="grid-bg"></i></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
 <nav id="nav">
   <div class="wrap">
-    <div class="brand">MD ASADUZZAMAN</div>
-    <div class="navlinks">
+    <a href="#top" class="brand"><span class="logo">MA</span><span>MD ASADUZZAMAN</span></a>
+    <div class="navlinks" id="navlinks">
       <a href="#about">Overview</a>
+      <a href="#leadership">Leadership</a>
       <a href="#experience">Experience</a>
       <a href="#systems">Systems Built</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </div>
+    <div class="nav-actions">
+      <button class="btn primary sm cv-btn-nav" data-open-cv>View CV</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
+        <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
 </nav>
 
+<main>
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="eyebrow"><span class="dot"></span> DHAKA, BANGLADESH · IATA-ACCREDITED AGENCY 42347071</div>
-    <h1 class="name serif">Operations<br>&amp; <em>systems</em>,<br>same person.</h1>
-    <p class="hero-sub">I'm MD Asaduzzaman — Technical Operations Manager at an IATA-accredited travel agency, and a WordPress / Elementor / Wix / Webflow developer who builds the sites and tools businesses actually run on.</p>
-    <div class="hero-actions">
-      <a href="#contact" class="btn primary">Get in touch</a>
-      <a href="#systems" class="btn ghost">See systems built</a>
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="pulse"></span> Dhaka, Bangladesh · IATA-accredited agency 42347071</div>
+        <h1 class="name serif">Operations<br>&amp; <em>systems</em>,<br>same person.</h1>
+        <div class="typed-line" aria-live="off"><span class="chev">›</span><span id="typed"></span><span class="caret"></span></div>
+        <p class="hero-sub">I'm <strong>MD Asaduzzaman</strong> — Technical Operations Manager at Go Plane, an IATA-accredited travel agency. I run OTA and business operations, work hand-in-hand with the <strong>Board of Directors</strong> to turn their decisions into results, and build the websites and tools the business runs on.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn primary">Get in touch →</a>
+          <button class="btn ghost" data-open-cv>View &amp; download CV</button>
+          <a href="#systems" class="btn ghost">Systems built</a>
+        </div>
+      </div>
+
+      <div class="pass-wrap">
+        <div class="pass tilt-pass" id="pass">
+          <div class="pass-top"><span>Operations pass</span><b>Go Plane Pvt Ltd</b></div>
+          <div class="route">
+            <div><b>Board</b><small>Direction</small></div>
+            <div class="flight"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/></svg></div>
+            <div class="r"><b>Results</b><small>Delivery</small></div>
+          </div>
+          <div class="pass-fields">
+            <div><div class="k">Passenger</div><div class="v">ASADUZZAMAN / MD</div></div>
+            <div><div class="k">Role</div><div class="v">Technical Operations Manager</div></div>
+            <div><div class="k">IATA code</div><div class="v mono">42347071</div></div>
+            <div><div class="k">Dhaka time</div><div class="v mono" data-clock>--:--:--</div></div>
+            <div><div class="k">Focus</div><div class="v">OTA · Ops · Board liaison</div></div>
+            <div><div class="k">Status</div><div class="v status"><span class="pulse"></span>On duty</div></div>
+          </div>
+          <div class="pass-bar" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats reveal-stagger" id="stats">
+      <div class="stat"><div class="n"><span data-count="265">265</span><i>+</i></div><div class="l">tickets analysed in sales reporting</div></div>
+      <div class="stat"><div class="n"><span data-count="14">14</span></div><div class="l">airlines in the sales analysis</div></div>
+      <div class="stat"><div class="n"><span data-count="36">36</span></div><div class="l">airlines in IATA ticketing-authority documentation</div></div>
+      <div class="stat"><div class="n"><span data-count="13">13</span><i>+</i></div><div class="l">internal systems &amp; client websites built</div></div>
     </div>
   </div>
-  <div class="marquee-wrap">
-    <div class="marquee" id="marquee">
-      <span>TECHNICAL OPERATIONS</span><span class="acc">•</span>
-      <span>WORDPRESS</span><span class="acc">•</span>
-      <span>ELEMENTOR PRO</span><span class="acc">•</span>
-      <span>WIX</span><span class="acc">•</span>
-      <span>WEBFLOW</span><span class="acc">•</span>
-      <span>IATA DOCUMENTATION</span><span class="acc">•</span>
-      <span>AMADEUS GDS</span><span class="acc">•</span>
-      <span>WOOCOMMERCE</span><span class="acc">•</span>
-      <span>TECHNICAL OPERATIONS</span><span class="acc">•</span>
-      <span>WORDPRESS</span><span class="acc">•</span>
-      <span>ELEMENTOR PRO</span><span class="acc">•</span>
-      <span>WIX</span><span class="acc">•</span>
-      <span>WEBFLOW</span><span class="acc">•</span>
-      <span>IATA DOCUMENTATION</span><span class="acc">•</span>
-      <span>AMADEUS GDS</span><span class="acc">•</span>
-      <span>WOOCOMMERCE</span><span class="acc">•</span>
-    </div>
-  </div>
+
+  <div class="marquee-wrap" aria-hidden="true"><div class="marquee" id="marquee"></div></div>
 </header>
 
 <section id="about">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="idx mono">01</span><h2>Overview</h2></div>
+    <div class="sec-head reveal"><span class="idx">01</span><h2>Overview</h2></div>
     <div class="about-grid">
-      <div>
-        <p><strong>I work at the point where operations and technology meet.</strong> As Technical Operations Manager at Go Plane Private Limited, an IATA-accredited travel agency, I keep booking, ticketing, and reporting processes running — and when a process needs a tool that doesn't exist yet, I build it myself instead of waiting on it.</p>
-        <p>That's produced things like a full commercial invoice and quotation generator handling multi-currency pricing and airline class-wise fares, GoZayaan-style booking confirmation templates, ticket sales analysis across 265+ transactions and 14 airlines, and IATA ticketing-authority documentation for management.</p>
-        <p>Outside of Go Plane, I work as a WordPress developer across Elementor, Elementor Pro, Wix, and Webflow — building full sites for garments buying houses, engineering suppliers, transport companies, and service businesses across Bangladesh and the US.</p>
+      <div class="about-copy reveal">
+        <p class="lead">I work where leadership decisions, daily operations and technology meet.</p>
+        <p>As <strong>Technical Operations Manager at Go Plane Private Limited</strong>, I keep booking, ticketing, OTA and reporting processes running smoothly — and I stay in constant, open communication with the <strong>Board of Directors and senior leadership</strong>, so every decision is understood, planned and carried through.</p>
+        <p>When a process needs a tool that doesn't exist yet, I build it: a multi-currency invoice and quotation generator, booking-confirmation templates, ticket sales analysis across 14 airlines, and IATA ticketing-authority documentation for management.</p>
+        <p>Beyond Go Plane, I'm a WordPress developer across Elementor, Elementor Pro, Wix and Webflow — delivering full sites for garments buying houses, engineering suppliers, transport and service businesses in Bangladesh and the US.</p>
       </div>
-      <div>
-        <div class="track-card">
-          <div class="tag">Track 01</div>
+      <div class="pillars reveal-stagger">
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></div>
           <h4>Operations</h4>
-          <p>Booking &amp; ticketing workflows, IATA compliance documentation, Amadeus GDS training, QA and reporting for a live travel platform.</p>
+          <p>Booking &amp; ticketing workflows, IATA compliance documentation, Amadeus GDS training and daily reporting.</p>
         </div>
-        <div class="track-card">
-          <div class="tag">Track 02</div>
-          <h4>Web &amp; Page Builders</h4>
-          <p>WordPress, Elementor, Elementor Pro, Wix, and Webflow builds — full websites for garments, engineering, transport, and HVAC businesses.</p>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div>
+          <h4>OTA business operations</h4>
+          <p>B2C site, admin panel and user-dashboard QA, plus vendor and mobile-app release coordination.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.6.2 4.5 2 4.5 5"/></svg></div>
+          <h4>Board &amp; leadership liaison</h4>
+          <p>Direct, regular communication with directors — implementing decisions and reporting back with clarity.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 11 7.6-3.8M8.2 13l7.6 3.8"/></svg></div>
+          <h4>Industry networking</h4>
+          <p>Building strong relationships across the travel trade to support Go Plane's growth and partnerships.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="experience" style="background:var(--paper-2);">
+<section id="leadership" style="background:linear-gradient(var(--bg2),var(--bg2));">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="idx mono">02</span><h2>Experience</h2></div>
-
-    <div class="tl-item reveal">
-      <div class="tl-status"><span class="dot"></span>Ongoing</div>
-      <div>
-        <h3>Technical Operations Manager</h3>
-        <div class="role-co">Go Plane Private Limited · Dhaka (Mirpur &amp; Paltan)</div>
-        <ul>
-          <li>Built and iterated a commercial invoice &amp; quotation generator — multi-currency (BDT/USD/EUR/GBP/AED), airline class-wise pricing, bank-section toggling</li>
-          <li>Produced airline ticket sales analysis across a 265-ticket dataset spanning 14 airlines</li>
-          <li>Compiled formal IATA ticketing-authority (capping) documentation across 36 airlines for management</li>
-          <li>Delivered bilingual Amadeus GDS training materials and daily ticket sales reporting</li>
-          <li>Ran QA tracking across the B2C site, admin panel, and user dashboard; coordinated the Codenco IT mobile app release</li>
-          <li>Drafted bilingual staff deployment policy and hiring documentation for the operations team</li>
-        </ul>
-      </div>
+    <div class="sec-head reveal"><span class="idx">02</span><h2>From board decision to delivery</h2></div>
+    <p class="sec-lede reveal">The Technical Operations Manager is the link between strategy and execution. This is how I work with directors and the team.</p>
+    <div class="flow reveal" id="flow">
+      <div class="step card"><span class="num">01</span><h4>Receive direction</h4><p>Align closely with the Board of Directors on priorities, expectations and timelines — and ask the right questions early.</p></div>
+      <div class="step card"><span class="num">02</span><h4>Translate into a plan</h4><p>Turn decisions into clear action plans with owners, deadlines and measurable outcomes the team can follow.</p></div>
+      <div class="step card"><span class="num">03</span><h4>Execute with teams</h4><p>Coordinate operations, ticketing, OTA and technology partners; remove blockers and track delivery day by day.</p></div>
+      <div class="step card"><span class="num">04</span><h4>Report back</h4><p>Keep directors informed with structured daily and periodic reports, honest status and timely escalation.</p></div>
     </div>
+    <p class="callout reveal">Open communication with leadership, disciplined follow-through, and a <span>strong network across the travel industry</span> — that's how an agency stays fast and trusted.</p>
+  </div>
+</section>
 
-    <div class="tl-item reveal">
-      <div class="tl-status"><span class="dot"></span>Active</div>
-      <div>
-        <h3>Web Developer / Digital Operations</h3>
-        <div class="role-co">Cavron Limited · Uttara, Dhaka (BGMEA-registered) · Since mid-2024</div>
-        <ul>
-          <li>Building the full web presence since mid-2024 — from basic HTML through Elementor JSON templates to a self-contained widget system</li>
-          <li>Delivered a filterable product showcase, an auto-play management team slider, hero sections, a story/values timeline, and a live-hours contact widget</li>
-          <li>Established a consistent design system (burgundy, gold, cream) targeting OEKO-TEX/GOTS/BSCI-conscious international buyers</li>
-        </ul>
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">03</span><h2>Experience</h2></div>
+    <div class="tl">
+      <div class="tl-item reveal">
+        <div class="card">
+          <div class="tl-head">
+            <div>
+              <h3>Technical Operations Manager</h3>
+              <div class="role-co">Go Plane Private Limited · IATA-accredited travel agency · Dhaka (Mirpur &amp; Paltan)</div>
+            </div>
+            <span class="badge"><span class="pulse"></span>Ongoing</span>
+          </div>
+          <div class="grp">
+            <h5>Leadership, board &amp; networking</h5>
+            <ul>
+              <li>Serve as the operational link between the <strong>Board of Directors</strong> and the working teams — receiving decisions, building action plans, and driving them to completion</li>
+              <li>Maintain continuous, open communication with directors and senior leadership through structured reports, updates and timely escalation</li>
+              <li>Build and nurture professional relationships across the travel trade — airlines, technology partners and fellow agencies — representing Go Plane with credibility</li>
+              <li>Drafted bilingual staff deployment policy and hiring documentation for the operations team</li>
+            </ul>
+          </div>
+          <div class="grp">
+            <h5>OTA &amp; business operations</h5>
+            <ul>
+              <li>Run QA tracking across the B2C site, admin panel and user dashboard; coordinated the Codenco IT mobile app release</li>
+              <li>Oversee booking, ticketing and reporting workflows, with daily ticket sales reporting for management</li>
+              <li>Compiled formal IATA ticketing-authority (capping) documentation across <strong>36 airlines</strong></li>
+              <li>Produced airline ticket sales analysis across a <strong>265-ticket dataset spanning 14 airlines</strong></li>
+              <li>Delivered bilingual Amadeus GDS training materials for the team</li>
+              <li>Built and iterated a commercial invoice &amp; quotation generator — multi-currency (BDT / USD / EUR / GBP / AED), airline class-wise pricing, bank-section toggling</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="card">
+          <div class="tl-head">
+            <div>
+              <h3>Web Developer / Digital Operations</h3>
+              <div class="role-co">Cavron Limited · Uttara, Dhaka (BGMEA-registered) · Since mid-2024</div>
+            </div>
+            <span class="badge"><span class="pulse"></span>Active</span>
+          </div>
+          <div class="grp">
+            <ul>
+              <li>Building the full web presence since mid-2024 — from basic HTML through Elementor JSON templates to a self-contained widget system</li>
+              <li>Delivered a filterable product showcase, an auto-play management team slider, hero sections, a story/values timeline and a live-hours contact widget</li>
+              <li>Established a consistent design system (burgundy, gold, cream) aimed at OEKO-TEX / GOTS / BSCI-conscious international buyers</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="systems">
+<section id="systems" style="background:var(--bg2);">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="idx mono">03</span><h2>Systems Built</h2></div>
-    <p class="sec-lede reveal">Internal tools and client sites — filter by track.</p>
-
-    <div class="filters reveal">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="ops">Operations &amp; Docs</button>
-      <button class="filter-btn" data-filter="web">Web &amp; Page Builders</button>
+    <div class="sec-head reveal"><span class="idx">04</span><h2>Systems Built</h2></div>
+    <p class="sec-lede reveal">Internal tools and client websites — filter by track.</p>
+    <div class="filters reveal" id="filters">
+      <button class="filter-btn active" data-filter="all">All <span class="c" data-c="all"></span></button>
+      <button class="filter-btn" data-filter="ops">Operations &amp; Docs <span class="c" data-c="ops"></span></button>
+      <button class="filter-btn" data-filter="web">Web &amp; Page Builders <span class="c" data-c="web"></span></button>
     </div>
-
-    <div class="index-list reveal-stagger" id="indexList">
-      <div class="m-row" data-track="ops"><div class="m-code">01</div><div class="m-name">Invoice &amp; Quotation Generator</div><div class="m-desc">Multi-currency commercial invoice, quotation, and corporate invoice builder for Go Plane</div><div class="m-tag">Operations</div></div>
-
-      <div class="m-row" data-track="ops"><div class="m-code">02</div><div class="m-name">Booking Confirmation Template</div><div class="m-desc">Boarding-pass style HTML/PDF confirmation, GoZayaan/BD Fare-style</div><div class="m-tag">Operations</div></div>
-
-      <div class="m-row" data-track="ops"><div class="m-code">03</div><div class="m-name">QA Bug Tracker</div><div class="m-desc">Excel workbook tracking ~29 issues across Go Plane's B2C site and dashboards</div><div class="m-tag">Operations</div></div>
-
-      <div class="m-row" data-track="web"><div class="m-code">04</div><div class="m-name"><a href="https://cavronltd.com" target="_blank" rel="noopener">Cavron Ltd</a></div><div class="m-desc">Full multi-section site for a garments buying house — products, team, story, contact</div><div class="m-tag">Web</div></div>
-
-      <div class="m-row" data-track="web"><div class="m-code">05</div><div class="m-name"><a href="https://abtahiengineeringtechnology.com" target="_blank" rel="noopener">Abtahi Engineering</a></div><div class="m-desc">Static site with PHP mail handling for a medical equipment supplier</div><div class="m-tag">Web</div></div>
-
-      <div class="m-row" data-track="web"><div class="m-code">06</div><div class="m-name">Ethnotex Private Limited</div><div class="m-desc">Editorial-style site for a garment buying house</div><div class="m-tag">Web</div></div>
-
-      <div class="m-row" data-track="web"><div class="m-code">07</div><div class="m-name"><a href="https://squarelimo.com" target="_blank" rel="noopener">Square Limo</a></div><div class="m-desc">Luxury transport booking site built on Wix</div><div class="m-tag">Web</div></div>
-
-      <div class="m-row" data-track="web"><div class="m-code">08</div><div class="m-name"><a href="https://mffoodmart.com" target="_blank" rel="noopener">MF Foodmart</a></div><div class="m-desc">Food product e-commerce site built on Wix</div><div class="m-tag">Web</div></div>
-
-      <div class="m-row" data-track="web"><div class="m-code">09</div><div class="m-name"><a href="https://uddinsmisti.com" target="_blank" rel="noopener">Uddin's Misti</a></div><div class="m-desc">Business website built with a modern page builder</div><div class="m-tag">Web</div></div>
-
-      <div class="m-row" data-track="web"><div class="m-code">10</div><div class="m-name"><a href="https://capitalrenovation.net" target="_blank" rel="noopener">Capital Renovation</a></div><div class="m-desc">Home renovation services website</div><div class="m-tag">Web</div></div>
-
-      <div class="m-row" data-track="web"><div class="m-code">11</div><div class="m-name"><a href="https://altflorida.com" target="_blank" rel="noopener">Alt Florida</a></div><div class="m-desc">Business website built on a modern page builder</div><div class="m-tag">Web</div></div>
-
-      <div class="m-row" data-track="web"><div class="m-code">12</div><div class="m-name">HVAC Service Sites</div><div class="m-desc">Multiple HVAC contractor websites with booking functionality</div><div class="m-tag">Web</div></div>
-
-      <div class="m-row" data-track="web"><div class="m-code">13</div><div class="m-name">Limolimo1</div><div class="m-desc">Privacy policy, contact pages, and booking email template for a Florida chauffeur service</div><div class="m-tag">Web</div></div>
-    </div>
+    <div class="p-grid" id="projects"></div>
   </div>
 </section>
 
-<section id="skills" style="background:var(--paper-2);">
+<section id="skills">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="idx mono">04</span><h2>Skills</h2></div>
+    <div class="sec-head reveal"><span class="idx">05</span><h2>Skills</h2></div>
     <div class="skill-groups reveal-stagger">
-      <div class="skill-group">
+      <div class="skill-group card wide">
+        <h4>Leadership &amp; Communication</h4>
+        <div class="chip-row">
+          <span class="chip">Board &amp; director communication</span><span class="chip">Decision implementation</span><span class="chip">Stakeholder management</span><span class="chip">Cross-team coordination</span><span class="chip">Industry networking</span><span class="chip">Management reporting</span><span class="chip">Policy drafting</span>
+        </div>
+      </div>
+      <div class="skill-group card">
         <h4>Operations &amp; Aviation</h4>
         <div class="chip-row">
-          <span class="chip">Amadeus GDS</span><span class="chip">IATA Documentation</span><span class="chip">Ticketing Workflows</span><span class="chip">QA Tracking</span><span class="chip">Sales Reporting</span>
+          <span class="chip">OTA operations</span><span class="chip">Amadeus GDS</span><span class="chip">IATA documentation</span><span class="chip">Ticketing workflows</span><span class="chip">QA tracking</span><span class="chip">Sales reporting</span>
         </div>
       </div>
-      <div class="skill-group">
+      <div class="skill-group card">
         <h4>Page Builders &amp; Platforms</h4>
         <div class="chip-row">
           <span class="chip">WordPress</span><span class="chip">Elementor</span><span class="chip">Elementor Pro</span><span class="chip">Wix</span><span class="chip">Webflow</span><span class="chip">Bricks Builder</span><span class="chip">WPBakery</span>
         </div>
       </div>
-      <div class="skill-group">
+      <div class="skill-group card">
         <h4>Web &amp; Deployment</h4>
         <div class="chip-row">
           <span class="chip">HTML / CSS / JS</span><span class="chip">WooCommerce</span><span class="chip">PHP mail handling</span><span class="chip">cPanel deployment</span>
         </div>
       </div>
-      <div class="skill-group">
+      <div class="skill-group card">
         <h4>Documents, Data &amp; Language</h4>
         <div class="chip-row">
-          <span class="chip">Excel workbooks</span><span class="chip">Word reporting</span><span class="chip">Invoice systems</span><span class="chip">Policy drafting</span><span class="chip">English</span><span class="chip">বাংলা</span>
+          <span class="chip">Excel workbooks</span><span class="chip">Word reporting</span><span class="chip">Invoice systems</span><span class="chip">English</span><span class="chip">বাংলা</span>
         </div>
+      </div>
+      <div class="skill-group card wide">
+        <h4>Education</h4>
+        <div class="chip-row"><span class="chip">B.Sc. in Computer Science &amp; Engineering — completing final semesters</span></div>
       </div>
     </div>
   </div>
 </section>
+</main>
 
 <footer id="contact">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="idx mono">05</span><h2 class="serif">Let's talk operations, systems, or both.</h2></div>
+    <div class="sec-head reveal"><span class="idx">06</span><h2 class="serif" style="font-size:1.1rem; font-family:'IBM Plex Mono',monospace; font-weight:500;">Contact</h2></div>
+    <h2 class="serif reveal">Let's talk operations, systems, <em>or both.</em></h2>
 
     <div class="contact-cols">
       <div class="reveal-stagger">
@@ -361,12 +567,12 @@
           <a class="v" href="tel:+8801645882936">+880 1645882936</a>
         </div>
         <div class="contact-item">
-          <div class="k">LinkedIn</div>
-          <a class="v" href="#">linkedin.com/in/your-profile</a>
-        </div>
-        <div class="contact-item">
           <div class="k">Based in</div>
           <div class="v">Dhaka, Bangladesh</div>
+        </div>
+        <div class="contact-cta">
+          <a class="btn primary" href="https://wa.me/8801645882936" target="_blank" rel="noopener">WhatsApp me</a>
+          <button class="btn ghost" data-open-cv>Download CV</button>
         </div>
       </div>
 
@@ -387,6 +593,7 @@
             <option>WordPress / Elementor site</option>
             <option>Wix / Webflow site</option>
             <option>Operations / document automation</option>
+            <option>Travel-industry networking</option>
             <option>Something else</option>
           </select>
         </div>
@@ -395,7 +602,7 @@
           <textarea id="f-message" name="message" rows="5" required></textarea>
         </div>
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-        <button type="submit" class="btn" id="leadSubmit">Send message</button>
+        <button type="submit" class="btn primary" id="leadSubmit">Send message</button>
         <p class="lead-status" id="leadStatus" aria-live="polite"></p>
       </form>
     </div>
@@ -407,86 +614,299 @@
   </div>
 </footer>
 
+<!-- ================= CV (preview + print) ================= -->
+<div class="cv-modal" id="cvModal" role="dialog" aria-modal="true" aria-label="Curriculum vitae">
+  <div class="cv-bar">
+    <span class="mono">Curriculum vitae · A4 · choose “Save as PDF” in the print dialog</span>
+    <div>
+      <button class="btn primary sm" id="cvPrint">Save as PDF / Print</button>
+      <button class="btn ghost sm" id="cvClose">Close</button>
+    </div>
+  </div>
+  <div class="cv-scroll">
+    <article class="cv-sheet">
+      <aside class="cv-side">
+        <div class="cv-logo">MA</div>
+        <h6>Contact</h6>
+        <p>+880 1645882936<br>asaddiucse@gmail.com<br>Dhaka, Bangladesh</p>
+
+        <h6>Core strengths</h6>
+        <ul>
+          <li>Board &amp; director communication</li>
+          <li>Decision implementation</li>
+          <li>OTA &amp; business operations</li>
+          <li>Stakeholder management</li>
+          <li>Industry networking</li>
+          <li>Management reporting</li>
+        </ul>
+
+        <h6>Aviation &amp; Ops</h6>
+        <ul>
+          <li>Amadeus GDS</li>
+          <li>IATA documentation</li>
+          <li>Ticketing workflows</li>
+          <li>QA tracking &amp; sales reporting</li>
+        </ul>
+
+        <h6>Web</h6>
+        <ul>
+          <li>WordPress · WooCommerce</li>
+          <li>Elementor / Elementor Pro</li>
+          <li>Wix · Webflow</li>
+          <li>Bricks · WPBakery</li>
+          <li>HTML / CSS / JS · PHP mail</li>
+          <li>cPanel deployment</li>
+        </ul>
+
+        <h6>Documents</h6>
+        <ul><li>Excel · Word reporting</li><li>Invoice systems · Policy drafting</li></ul>
+
+        <h6>Languages</h6>
+        <ul><li>English <span class="sub">Professional working</span></li><li>বাংলা <span class="sub">Native</span></li></ul>
+
+        <h6>Education</h6>
+        <p>B.Sc. in Computer Science &amp; Engineering<span class="sub">Completing final semesters</span></p>
+      </aside>
+
+      <div class="cv-main">
+        <div class="cv-name">MD Asaduzzaman</div>
+        <div class="cv-title">Technical Operations Manager · Go Plane Private Limited (IATA-accredited)</div>
+
+        <h3>Profile</h3>
+        <p>Technical Operations Manager at an IATA-accredited travel agency, serving as the operational bridge between the Board of Directors and day-to-day teams. I turn board decisions into structured plans, keep leadership informed through clear and timely reporting, and run OTA and ticketing operations with a builder's mindset — creating the tools, documents and websites the business needs. Backed by hands-on web development across WordPress, Elementor, Wix and Webflow.</p>
+
+        <h3>Experience</h3>
+        <div class="cv-job">
+          <div class="cv-job-h"><b>Technical Operations Manager</b><span>Ongoing</span></div>
+          <div class="cv-co">Go Plane Private Limited · Dhaka</div>
+          <ul>
+            <li>Act as the link between the Board of Directors and operating teams — receive decisions, set action plans, owners and timelines, and report back regularly</li>
+            <li>Lead OTA &amp; business operations: booking/ticketing workflows, QA of the B2C site, admin panel and user dashboard, and the Codenco IT mobile app release</li>
+            <li>Build trade relationships with airlines, technology partners and fellow agencies</li>
+            <li>Built a multi-currency (BDT/USD/EUR/GBP/AED) commercial invoice &amp; quotation generator with airline class-wise pricing</li>
+            <li>Analysed 265 tickets across 14 airlines; compiled IATA ticketing-authority documentation for 36 airlines</li>
+            <li>Delivered bilingual Amadeus GDS training, daily ticket sales reporting, a staff deployment policy and hiring documentation</li>
+          </ul>
+        </div>
+        <div class="cv-job">
+          <div class="cv-job-h"><b>Web Developer / Digital Operations</b><span>Mid-2024 – Present</span></div>
+          <div class="cv-co">Cavron Limited · Uttara, Dhaka (BGMEA-registered)</div>
+          <ul>
+            <li>Built the full web presence: Elementor JSON templates and a self-contained widget system</li>
+            <li>Delivered a filterable product showcase, team slider, story/values timeline and live-hours contact widget</li>
+            <li>Established a consistent design system for international buyers (OEKO-TEX / GOTS / BSCI-conscious)</li>
+          </ul>
+        </div>
+
+        <h3>Selected work</h3>
+        <div class="cv-proj">
+          <div><b>Invoice &amp; Quotation Generator</b> — Go Plane</div>
+          <div><b>Booking Confirmation Template</b> — Go Plane</div>
+          <div><b>QA Bug Tracker</b> — ~29 issues, B2C site</div>
+          <div><b>Cavron Ltd</b> — garments buying house</div>
+          <div><b>Abtahi Engineering</b> — medical equipment</div>
+          <div><b>Square Limo · MF Foodmart</b> — Wix</div>
+          <div><b>Capital Renovation · Alt Florida</b></div>
+          <div><b>HVAC service sites</b> — booking functionality</div>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>
+
 <script>
-  // nav background on scroll
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 40);
+(function(){
+  const $ = (s, c=document) => c.querySelector(s);
+  const $$ = (s, c=document) => [...c.querySelectorAll(s)];
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer:fine)').matches;
+
+  /* theme */
+  function setTheme(t){
+    root.dataset.theme = t;
+    try{ localStorage.setItem('theme', t); }catch(e){}
+    const m = $('meta[name="theme-color"]'); if(m) m.setAttribute('content', t === 'dark' ? '#0A0E0C' : '#FAFAF6');
+  }
+  $('#themeBtn').addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+  /* nav: scroll state, progress, mobile menu */
+  const nav = $('#nav'), bar = $('#progress');
+  function onScroll(){
+    const y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    nav.classList.toggle('scrolled', y > 30);
+    bar.style.width = (h > 0 ? y / h * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  const burger = $('#burger');
+  burger.addEventListener('click', () => {
+    const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o);
+  });
+  $$('#navlinks a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
+
+  /* active section link */
+  const links = $$('#navlinks a');
+  const secIO = new IntersectionObserver(es => {
+    es.forEach(e => { if(e.isIntersecting){ links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id)); } });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  $$('main section, footer#contact').forEach(s => secIO.observe(s));
+
+  /* spotlight + card glow */
+  if(fine && !reduce){
+    let raf = 0;
+    addEventListener('pointermove', e => {
+      if(raf) return;
+      raf = requestAnimationFrame(() => { root.style.setProperty('--mx', e.clientX + 'px'); root.style.setProperty('--my', e.clientY + 'px'); raf = 0; });
+    });
+  }
+  document.addEventListener('pointermove', e => {
+    const c = e.target.closest && e.target.closest('.card');
+    if(!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--px', (e.clientX - r.left) + 'px');
+    c.style.setProperty('--py', (e.clientY - r.top) + 'px');
   });
 
-  // scroll reveal
-  const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
-  revealEls.forEach(el => {
-    if(el.classList.contains('reveal-stagger')){
-      [...el.children].forEach((c,i) => c.style.setProperty('--i', i));
+  /* 3D tilt */
+  function tilt(el, max){
+    if(!fine || reduce) return;
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = `perspective(900px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg)`;
+    });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+  }
+  tilt($('#pass'), 9);
+
+  /* typed roles */
+  const phrases = ['Running OTA & business operations','Turning board decisions into action','Keeping directors & leadership informed','Building networks across the travel trade','Shipping WordPress, Elementor, Wix & Webflow sites'];
+  const typed = $('#typed');
+  if(reduce){ typed.textContent = phrases[0]; }
+  else {
+    let p = 0, i = 0, del = false;
+    (function tick(){
+      const full = phrases[p];
+      typed.textContent = full.slice(0, i);
+      if(!del && i === full.length){ del = true; return setTimeout(tick, 1700); }
+      if(del && i === 0){ del = false; p = (p + 1) % phrases.length; return setTimeout(tick, 350); }
+      i += del ? -1 : 1;
+      setTimeout(tick, del ? 22 : 42);
+    })();
+  }
+
+  /* marquee */
+  const items = ['TECHNICAL OPERATIONS','OTA OPERATIONS','BOARD LIAISON','IATA DOCUMENTATION','AMADEUS GDS','TRAVEL TRADE NETWORKING','WORDPRESS','ELEMENTOR PRO','WIX','WEBFLOW','WOOCOMMERCE'];
+  const mq = $('#marquee');
+  let mqHTML = items.map(t => `<span>${t}</span><span class="acc">✦</span>`).join('');
+  mq.innerHTML = mqHTML + mqHTML;
+
+  /* live Dhaka clock */
+  const fmt = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Dhaka', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false});
+  const clocks = $$('[data-clock]');
+  (function clock(){ const t = fmt.format(new Date()) + ' BST'; clocks.forEach(c => c.textContent = t); setTimeout(clock, 1000); })();
+
+  /* reveal */
+  const revealEls = $$('.reveal, .reveal-stagger');
+  revealEls.forEach(el => { if(el.classList.contains('reveal-stagger')) [...el.children].forEach((c,i) => c.style.setProperty('--i', i)); });
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12, rootMargin:'0px 0px -50px 0px'});
+  revealEls.forEach(el => io.observe(el));
+
+  /* counters */
+  const counters = $$('[data-count]');
+  const cio = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if(!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      const el = e.target, end = +el.dataset.count;
+      if(reduce){ el.textContent = end; return; }
+      const t0 = performance.now(), dur = 1600;
+      (function step(t){
+        const k = Math.min((t - t0) / dur, 1), eased = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.round(end * eased);
+        if(k < 1) requestAnimationFrame(step);
+      })(t0);
+    });
+  }, {threshold:.6});
+  counters.forEach(c => cio.observe(c));
+
+  /* projects */
+  const projects = [
+    {t:'ops', n:'Invoice & Quotation Generator', d:'Multi-currency commercial invoice, quotation and corporate invoice builder for Go Plane.'},
+    {t:'ops', n:'Booking Confirmation Template', d:'Boarding-pass style HTML/PDF booking confirmation, GoZayaan / BD Fare style.'},
+    {t:'ops', n:'QA Bug Tracker', d:"Excel workbook tracking ~29 issues across Go Plane's B2C site and dashboards."},
+    {t:'web', n:'Cavron Ltd', u:'https://cavronltd.com', d:'Full multi-section site for a garments buying house — products, team, story, contact.'},
+    {t:'web', n:'Abtahi Engineering', u:'https://abtahiengineeringtechnology.com', d:'Static site with PHP mail handling for a medical equipment supplier.'},
+    {t:'web', n:'Ethnotex Private Limited', d:'Editorial-style site for a garment buying house.'},
+    {t:'web', n:'Square Limo', u:'https://squarelimo.com', d:'Luxury transport booking site built on Wix.'},
+    {t:'web', n:'MF Foodmart', u:'https://mffoodmart.com', d:'Food product e-commerce site built on Wix.'},
+    {t:'web', n:"Uddin's Misti", u:'https://uddinsmisti.com', d:'Business website built with a modern page builder.'},
+    {t:'web', n:'Capital Renovation', u:'https://capitalrenovation.net', d:'Home renovation services website.'},
+    {t:'web', n:'Alt Florida', u:'https://altflorida.com', d:'Business website built on a modern page builder.'},
+    {t:'web', n:'HVAC Service Sites', d:'Multiple HVAC contractor websites with booking functionality.'},
+    {t:'web', n:'Limolimo1', d:'Privacy policy, contact pages and booking email template for a Florida chauffeur service.'}
+  ];
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const grid = $('#projects');
+  grid.innerHTML = projects.map((p, i) => `
+    <article class="card p-card" data-track="${p.t}">
+      <div class="p-top"><span class="p-code">${String(i+1).padStart(2,'0')}</span><span class="p-tag">${p.t === 'ops' ? 'Operations' : 'Web'}</span></div>
+      <h3>${esc(p.n)}</h3>
+      <p>${esc(p.d)}</p>
+      ${p.u ? `<a class="p-link" href="${p.u}" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a>` : `<span class="p-note">${p.t === 'ops' ? 'Internal tool' : 'Client project'}</span>`}
+    </article>`).join('');
+  const cards = $$('.p-card', grid);
+  cards.forEach(c => tilt(c, 5));
+  const counts = {all: projects.length, ops: projects.filter(p => p.t === 'ops').length, web: projects.filter(p => p.t === 'web').length};
+  $$('[data-c]').forEach(s => s.textContent = counts[s.dataset.c]);
+  const fbtns = $$('.filter-btn');
+  fbtns.forEach(b => b.addEventListener('click', () => {
+    fbtns.forEach(x => x.classList.remove('active')); b.classList.add('active');
+    const f = b.dataset.filter; let k = 0;
+    cards.forEach(c => {
+      const show = f === 'all' || c.dataset.track === f;
+      c.classList.toggle('hide', !show);
+      c.classList.remove('pop');
+      if(show){ c.style.animationDelay = (k++ * 45) + 'ms'; void c.offsetWidth; c.classList.add('pop'); }
+    });
+  }));
+
+  /* CV modal */
+  const cv = $('#cvModal'); let lastFocus = null;
+  function openCV(){ lastFocus = document.activeElement; cv.classList.add('open'); document.body.style.overflow = 'hidden'; $('#cvClose').focus(); }
+  function closeCV(){ cv.classList.remove('open'); document.body.style.overflow = ''; if(lastFocus) lastFocus.focus(); }
+  $$('[data-open-cv]').forEach(b => b.addEventListener('click', openCV));
+  $('#cvClose').addEventListener('click', closeCV);
+  $('#cvPrint').addEventListener('click', () => window.print());
+  cv.addEventListener('click', e => { if(e.target.classList.contains('cv-scroll')) closeCV(); });
+  addEventListener('keydown', e => { if(e.key === 'Escape' && cv.classList.contains('open')) closeCV(); });
+
+  /* lead form -> email via FormSubmit.co (no backend needed; works on GitHub Pages)
+     After publishing, submit the form once yourself — FormSubmit emails a one-time
+     activation link to LEAD_EMAIL; click it to start receiving messages. */
+  const LEAD_EMAIL = "asaddiucse@gmail.com";
+  const form = $('#leadForm'), status = $('#leadStatus'), submit = $('#leadSubmit');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if(form._honey.value) return;
+    submit.disabled = true; submit.textContent = 'Sending…'; status.textContent = ''; status.className = 'lead-status';
+    try{
+      const res = await fetch(`https://formsubmit.co/ajax/${LEAD_EMAIL}`, {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body: JSON.stringify({name:form.name.value, email:form.email.value, project:form.project.value, message:form.message.value, _subject:'New portfolio lead — ' + form.name.value})
+      });
+      if(!res.ok) throw new Error('Request failed');
+      form.reset(); status.className = 'lead-status ok'; status.textContent = "Sent — I'll get back to you soon.";
+    }catch(err){
+      status.className = 'lead-status err'; status.textContent = 'Something went wrong — please email me directly instead.';
+    }finally{
+      submit.disabled = false; submit.textContent = 'Send message';
     }
   });
-  if('IntersectionObserver' in window){
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-    revealEls.forEach(el => io.observe(el));
-  } else {
-    revealEls.forEach(el => el.classList.add('in'));
-  }
-
-  // two-track filter for Systems Built
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const rows = document.querySelectorAll('#indexList .m-row');
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const f = btn.dataset.filter;
-      rows.forEach(r => {
-        r.classList.toggle('hidden', f !== 'all' && r.dataset.track !== f);
-      });
-    });
-  });
-
-  // lead form -> email via FormSubmit.co (no backend needed, works on GitHub Pages)
-  // 1) Replace LEAD_EMAIL below with your real email address.
-  // 2) After you publish, submit the form once yourself — FormSubmit sends a
-  //    one-time confirmation link to that email; click it to activate delivery.
-  const LEAD_EMAIL = "your-email@example.com";
-  const leadForm = document.getElementById('leadForm');
-  const leadStatus = document.getElementById('leadStatus');
-  const leadSubmit = document.getElementById('leadSubmit');
-  if(leadForm){
-    leadForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if(leadForm._honey.value){ return; }
-      leadSubmit.disabled = true;
-      leadSubmit.textContent = 'Sending…';
-      leadStatus.textContent = '';
-      try{
-        const res = await fetch(`https://formsubmit.co/ajax/${LEAD_EMAIL}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            name: leadForm.name.value,
-            email: leadForm.email.value,
-            project: leadForm.project.value,
-            message: leadForm.message.value,
-            _subject: 'New portfolio lead — ' + leadForm.name.value
-          })
-        });
-        if(!res.ok) throw new Error('Request failed');
-        leadForm.reset();
-        leadStatus.style.color = '#8FBFA4';
-        leadStatus.textContent = "Sent — I'll get back to you soon.";
-      } catch(err){
-        leadStatus.style.color = '#E0897A';
-        leadStatus.textContent = 'Something went wrong — please email me directly instead.';
-      } finally {
-        leadSubmit.disabled = false;
-        leadSubmit.textContent = 'Send message';
-      }
-    });
-  }
+})();
 </script>
-
 </body>
 </html>
